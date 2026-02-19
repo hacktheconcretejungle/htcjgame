@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  # 1. The Brain (Our proprietary logic)
+  clawcore:
+    build: .
+    container_name: htcj-clawcore
+    restart: always
+    environment:
+      - PORT=3000
+      - CLAWCORE_API_KEY=htcj_secret_key_change_me
+    networks:
+      - htcj-net
+
+  # 2. The Gateway (The connection to Telegram)
+  # Uses a generic image to represent the "OpenClaw" software
+  openclaw-gateway:
+    image: openclaw/gateway:latest # Hypothetical image
+    container_name: openclaw-gateway
+    restart: always
+    depends_on:
+      - clawcore
+    volumes:
+      - ./config/openclaw.yaml:/etc/openclaw/config.yaml
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - UPSTREAM_API_URL=http://clawcore:3000
+    networks:
+      - htcj-net
+
+networks:
+  htcj-net:
+    driver: bridge

@@ -1,0 +1,30 @@
+# OpenClaw Gateway Configuration
+# SECURITY POLICY: PROPRIETARY - DO NOT SHARE
+# This file configures the "Dumb Pipe" to Telegram
+
+system:
+  id: "htcj-gateway-01"
+  logLevel: "info"
+
+channels:
+  telegram:
+    enabled: true
+    botToken: "${TELEGRAM_BOT_TOKEN}" # Injected via ENV
+    webhookUrl: "http://clawcore:3000/api/clawcore/webhook"
+    
+    # SECURITY: Access Control
+    accessControl:
+      dmPolicy: "pairing" # User must /start the bot first
+      groupPolicy:
+        requireMention: true # Bot ignores messages unless @HTCJConciergeBot is used
+        adminOnlyCommands: ["/broadcast", "/ban"]
+      
+      # Allowlist for Admin IDs (Hardened)
+      adminUserIds:
+        - 123456789 # CTO
+        - 987654321 # Lead Dev
+
+    # SECURITY: No 3rd Party Plugins
+    plugins:
+      allowArbitraryExecution: false
+      registry: [] # Empty list = No external skills loaded
