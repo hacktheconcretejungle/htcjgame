@@ -1,5 +1,5 @@
 
-import { useState, useEffect, useRef, FC } from 'react';
+import { useState, useEffect, useRef, FC, PointerEvent } from 'react';
 import { 
     Zap, Users, Target, Home, Cpu, Award, Terminal, Share2, 
     Shield, Activity, MapPin, Globe, CheckCircle, Package, Crown, X, 
@@ -15,6 +15,7 @@ import {
     MOCK_LEADERBOARD, LINKS, APP_VERSION, BRAND_COLORS 
 } from './constants';
 import { supabase } from './lib/supabase';
+import { validateTap } from './utils/gameLogic';
 
 // --- BRANDING ---
 
@@ -405,6 +406,7 @@ export const App = () => {
     
     // Primary identity (Telegram integration mock)
     const userId = useRef("tg_user_id_001").current;
+    const lastTapTime = useRef<number>(0);
 
     useEffect(() => {
         const fetchUserData = async () => {
@@ -455,8 +457,10 @@ export const App = () => {
         return () => clearInterval(interval);
     }, [user.passiveIncomeRate]);
 
-    const handleTap = () => {
-        if (user.energy >= 1) {
+    const handleTap = (e: PointerEvent<HTMLDivElement>) => {
+        if (!validateTap(e, lastTapTime.current)) return;
+        if (user.energy >= 0.5) {
+            lastTapTime.current = Date.now();
             setUser(prev => ({ ...prev, points: prev.points + 1.25, energy: prev.energy - 0.5 }));
         }
     };
