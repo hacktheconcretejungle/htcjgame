@@ -21,7 +21,8 @@ export const LINKS = {
     SFWRUNWAY: "https://sfwrunway.com",
     OMNIVERSE: "https://theomniverse.city",
     FI_APPLY_1: "https://fi.co/apply/13111/Referred%20by%203175710",
-    SHOWSLINGER: "https://app.showslinger.com/v4/sfwrunway-future-of-fashi?from=%2Fpromo_widget_v3%2Fcombo_widget%3Fid%3D45887%26origin_url%3Dhttps%253A%252F%252Fsfwrunway.com%252Ftickets%253Futm_source%253Dig%2526utm_medium%253Dsocial%2526utm_content%253Dlink_in_bio%2526fbclid%253DPAdGRleAPh9qhleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAacJC8Bt6Ihc0EdxTKHOpsVm9zFkMy7UR3BKQyWOnnYd8Q2I1A7Oq1B72JyP2w_aem_Wycr7HybpckS_4dj-3pKVQ%26secure_code%3D01ca56a5f0&promo_widget_v3_id=45887"
+    SHOWSLINGER: "https://app.showslinger.com/v4/sfwrunway-future-of-fashi?from=%2Fpromo_widget_v3%2Fcombo_widget%3Fid%3D45887%26origin_url%3Dhttps%253A%252F%252Fsfwrunway.com%252Ftickets%253Futm_source%253Dig%2526utm_medium%253Dsocial%2526utm_content%253Dlink_in_bio%2526fbclid%253DPAdGRleAPh9qhleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAacJC8Bt6Ihc0EdxTKHOpsVm9zFkMy7UR3BKQyWOnnYd8Q2I1A7Oq1B72JyP2w_aem_Wycr7HybpckS_4dj-3pKVQ%26secure_code%3D01ca56a5f0&promo_widget_v3_id=45887",
+    COMMAND_CENTER: "https://htcj-neww.vercel.app/admin/ai"
 };
 
 // --- MISSIONS DATABASE ---
