@@ -7,7 +7,7 @@ import {
     DollarSign, Menu, LogOut, Settings, HelpCircle, FileText, Lock, 
     Play, Pause, BarChart3, ChevronRight, LayoutGrid, Search, Clock,
     Layers, Briefcase as BriefcaseIcon, Cloud, CloudOff, RefreshCw,
-    Twitter, Disc as Discord, ExternalLink, ShieldAlert, Scale, Info
+    Twitter, Disc as Discord, ExternalLink, ShieldAlert, Scale, Info, Brain
 } from 'lucide-react';
 import { UserState, INITIAL_STATE, Mission } from './types';
 import { 
@@ -484,6 +484,7 @@ export const App = () => {
                 {activeTab === 'earn' && <BuilderOps goToRegistry={() => setActiveTab('registry')} />}
                 {activeTab === 'city' && <CityGrid user={user} />}
                 {activeTab === 'registry' && <ProjectRegistry />}
+                {activeTab === 'intel' && <IntelView />}
                 {activeTab === 'profile' && <OperativeID user={user} onLegalClick={setLegalType} />}
             </main>
 
@@ -494,6 +495,7 @@ export const App = () => {
                         { id: 'earn', icon: Target, label: 'OPS' },
                         { id: 'city', icon: Globe, label: 'CITY' },
                         { id: 'registry', icon: Layers, label: 'REGISTRY' },
+                        { id: 'intel', icon: Brain, label: 'INTEL' },
                         { id: 'profile', icon: Users, label: 'ID' },
                     ].map(tab => (
                         <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`flex flex-col items-center gap-1.5 p-2 rounded-xl transition-all duration-300 relative ${activeTab === tab.id ? 'text-neon-green' : 'text-gray-500 hover:text-gray-300'}`}>
@@ -511,6 +513,102 @@ export const App = () => {
 };
 
 // --- SUB-VIEWS ---
+
+const IntelView = () => (
+    <div className="px-6 pt-6 pb-20">
+        <div className="mb-10">
+            <h2 className="text-3xl font-black italic flex items-center gap-3">
+                <Brain className="text-neon-blue" />
+                ECOSYSTEM INTEL
+            </h2>
+            <p className="text-[10px] font-mono text-gray-500 uppercase tracking-widest mt-1">AI-Generated Strategic Insights</p>
+        </div>
+
+        <div className="space-y-4">
+            {/* Emerging AI Cluster */}
+            <div className="bg-gradient-to-br from-purple-900/20 to-black border border-purple-500/30 rounded-3xl p-6 relative overflow-hidden shadow-2xl group hover:border-purple-500/50 transition-all">
+                <div className="absolute top-0 right-0 p-6 opacity-10"><Cpu size={60}/></div>
+                <div className="relative z-10">
+                    <div className="flex items-center gap-3 mb-4">
+                        <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center border border-purple-500/40">
+                            <TrendingUp size={20} className="text-purple-400"/>
+                        </div>
+                        <div>
+                            <span className="text-[10px] font-black text-purple-400 uppercase tracking-widest block">Opportunity Detected</span>
+                            <h3 className="font-black text-white text-lg uppercase italic tracking-tight">Emerging AI Cluster</h3>
+                        </div>
+                    </div>
+                    <p className="text-xs text-gray-400 leading-relaxed mb-4">3 nascent AI agent projects identified in the Dallas node. High synergy potential for collaborative infrastructure builds.</p>
+                    <div className="flex items-center gap-2">
+                        <span className="text-[9px] font-bold bg-purple-500/20 text-purple-300 px-3 py-1 rounded-full border border-purple-500/30">AI AGENTS</span>
+                        <span className="text-[9px] font-bold bg-green-500/20 text-green-300 px-3 py-1 rounded-full border border-green-500/30">HIGH POTENTIAL</span>
+                    </div>
+                </div>
+            </div>
+
+            {/* Incubation Ready */}
+            <div className="bg-gradient-to-br from-green-900/20 to-black border border-green-500/30 rounded-3xl p-6 relative overflow-hidden shadow-2xl group hover:border-green-500/50 transition-all">
+                <div className="absolute top-0 right-0 p-6 opacity-10"><Briefcase size={60}/></div>
+                <div className="relative z-10">
+                    <div className="flex items-center gap-3 mb-4">
+                        <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center border border-green-500/40">
+                            <Award size={20} className="text-green-400"/>
+                        </div>
+                        <div>
+                            <span className="text-[10px] font-black text-green-400 uppercase tracking-widest block">Ready to Launch</span>
+                            <h3 className="font-black text-white text-lg uppercase italic tracking-tight">Incubation Ready</h3>
+                        </div>
+                    </div>
+                    <p className="text-xs text-gray-400 leading-relaxed mb-4">2 projects have completed MVP stage and are seeking seed funding. Average valuation ask: $500K.</p>
+                    <div className="flex items-center gap-2">
+                        <span className="text-[9px] font-bold bg-green-500/20 text-green-300 px-3 py-1 rounded-full border border-green-500/30">SEEKING CAPITAL</span>
+                        <span className="text-[9px] font-bold bg-yellow-500/20 text-yellow-300 px-3 py-1 rounded-full border border-yellow-500/30">MVP STAGE</span>
+                    </div>
+                </div>
+            </div>
+
+            {/* Talent Gap Identified */}
+            <div className="bg-gradient-to-br from-blue-900/20 to-black border border-blue-500/30 rounded-3xl p-6 relative overflow-hidden shadow-2xl group hover:border-blue-500/50 transition-all">
+                <div className="absolute top-0 right-0 p-6 opacity-10"><Users size={60}/></div>
+                <div className="relative z-10">
+                    <div className="flex items-center gap-3 mb-4">
+                        <div className="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center border border-blue-500/40">
+                            <Target size={20} className="text-blue-400"/>
+                        </div>
+                        <div>
+                            <span className="text-[10px] font-black text-blue-400 uppercase tracking-widest block">Skills Shortage</span>
+                            <h3 className="font-black text-white text-lg uppercase italic tracking-tight">Talent Gap Identified</h3>
+                        </div>
+                    </div>
+                    <p className="text-xs text-gray-400 leading-relaxed mb-4">Smart contract auditing and AI integration specialists in high demand. 8 open bounties awaiting expertise.</p>
+                    <div className="flex items-center gap-2">
+                        <span className="text-[9px] font-bold bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full border border-blue-500/30">8 BOUNTIES</span>
+                        <span className="text-[9px] font-bold bg-red-500/20 text-red-300 px-3 py-1 rounded-full border border-red-500/30">URGENT</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {/* Command Center Link */}
+        <a 
+            href={LINKS.COMMAND_CENTER} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="w-full mt-8 bg-gray-900 border border-gray-700 p-5 rounded-3xl flex items-center justify-between group hover:bg-gray-800 hover:border-neon-blue transition-all"
+        >
+            <div className="flex items-center gap-4">
+                <div className="p-3 bg-black rounded-2xl border border-gray-600 group-hover:border-neon-blue transition-colors">
+                    <Cpu size={20} className="text-neon-blue"/>
+                </div>
+                <div className="text-left">
+                    <div className="text-sm font-black text-white tracking-tight uppercase">Access Command Center</div>
+                    <div className="text-[10px] text-gray-500 font-mono uppercase">AI Analytics & Admin Panel</div>
+                </div>
+            </div>
+            <ExternalLink size={18} className="text-gray-600 group-hover:text-neon-blue transition-colors"/>
+        </a>
+    </div>
+);
 
 const HomeView = ({ user, onTap }: { user: UserState, onTap: any }) => (
     <div className="px-6 pt-6 flex flex-col items-center">
